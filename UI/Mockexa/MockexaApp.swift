@@ -7,6 +7,10 @@ struct MockexaApp: App {
     @StateObject private var auth = AuthManager()
     @AppStorage("MOCKEXA_APPEARANCE") private var appearanceRaw = AppAppearance.light.rawValue
 
+    init() {
+        CrashMonitoring.start()
+    }
+
     private var selectedAppearance: AppAppearance {
         AppAppearance(rawValue: appearanceRaw) ?? .light
     }

@@ -44,7 +44,13 @@ def test_health_returns_typed_fields():
     assert isinstance(body["environment"], str)
     assert isinstance(body["gemini_configured"], bool)
     # Ensure no extra fields leak through
-    assert set(body.keys()) == {"status", "environment", "gemini_configured"}
+    assert isinstance(body["error_monitoring_configured"], bool)
+    assert set(body.keys()) == {
+        "status",
+        "environment",
+        "gemini_configured",
+        "error_monitoring_configured",
+    }
 
 
 # --- GD/HR 501 responses are JSON ---

@@ -94,6 +94,17 @@ class Settings(BaseModel):
     rate_limit_requests: int = _int_env("RATE_LIMIT_REQUESTS", 120)
     rate_limit_window_seconds: int = _int_env("RATE_LIMIT_WINDOW_SECONDS", 60)
 
+    # --- Error monitoring (optional; inactive when SENTRY_DSN is empty) ---
+    sentry_dsn: str | None = Field(
+        default_factory=lambda: os.environ.get("SENTRY_DSN") or None
+    )
+    sentry_release: str | None = Field(
+        default_factory=lambda: os.environ.get("SENTRY_RELEASE")
+        or os.environ.get("RENDER_GIT_COMMIT")
+        or None
+    )
+    sentry_traces_sample_rate: float = _float_env("SENTRY_TRACES_SAMPLE_RATE", 0.05)
+
     # --- Auth (Supabase-compatible JWT) ---
     supabase_url: str | None = os.environ.get("SUPABASE_URL")
     supabase_anon_key: str | None = os.environ.get("SUPABASE_ANON_KEY")
@@ -147,6 +158,8 @@ def validate_production_settings(settings: Settings) -> None:
         problems.append("MAX_REQUEST_BODY_BYTES must be at least 16384")
     if settings.rate_limit_requests < 1 or settings.rate_limit_window_seconds < 1:
         problems.append("rate-limit values must be positive")
+    if not 0.0 <= settings.sentry_traces_sample_rate <= 1.0:
+        problems.append("SENTRY_TRACES_SAMPLE_RATE must be between 0 and 1")
 
     if problems:
         raise RuntimeError("Unsafe production configuration: " + "; ".join(problems))

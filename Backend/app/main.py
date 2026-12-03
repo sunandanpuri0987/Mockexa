@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings, validate_production_settings
 from app.error_handlers import register_error_handlers
+from app.monitoring import init_error_monitoring
 from app.routers import account, aptitude, company, gd, health, hr, legal, resume_cloud, sessions, technical, tts
 from app.security import install_security_middleware
 
@@ -14,6 +15,7 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("mockexa.app")
 
 _settings = get_settings()
+init_error_monitoring(_settings)
 validate_production_settings(_settings)
 
 app = FastAPI(

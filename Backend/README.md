@@ -47,6 +47,14 @@ production dependency set from `requirements-prod.txt`, starts Uvicorn on
 Render's assigned port, and checks `/health` during deploys. Secret values stay
 in the Render environment and must never be committed to Git.
 
+### Optional crash monitoring
+
+Set `SENTRY_DSN` in the Render environment to enable privacy-first Sentry error
+reporting. `SENTRY_TRACES_SAMPLE_RATE` defaults to `0.05`, and
+`RENDER_GIT_COMMIT` is used as the release identifier automatically. If the DSN
+is absent, monitoring remains disabled. Request bodies, user identity, cookies,
+authorization headers, and API-key headers are removed before events are sent.
+
 ## Group Discussion (GD) Model Provider
 
 - **Production Provider**: Group Discussion AI turns run through Gemini.

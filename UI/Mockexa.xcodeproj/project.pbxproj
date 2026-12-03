@@ -32,6 +32,8 @@
 		B10000000000000000000027 /* AptitudeRound.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000027 /* AptitudeRound.swift */; };
 		B10000000000000000000028 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000028 /* PrivacyInfo.xcprivacy */; };
 		B30000000000000000000001 /* MockexaUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000001 /* MockexaUITests.swift */; };
+		B40000000000000000000001 /* CrashMonitoring.swift in Sources */ = {isa = PBXBuildFile; fileRef = A40000000000000000000001 /* CrashMonitoring.swift */; };
+		B40000000000000000000002 /* SentrySPM in Frameworks */ = {isa = PBXBuildFile; productRef = P40000000000000000000002 /* SentrySPM */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -73,6 +75,7 @@
 		A10000000000000000000028 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		A30000000000000000000001 /* MockexaUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockexaUITests.swift; sourceTree = "<group>"; };
 		A30000000000000000000002 /* MockexaUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MockexaUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A40000000000000000000001 /* CrashMonitoring.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrashMonitoring.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -80,6 +83,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B40000000000000000000002 /* SentrySPM in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -130,6 +134,7 @@
 				A10000000000000000000026 /* FriendsGD.swift */,
 				A10000000000000000000027 /* AptitudeRound.swift */,
 				A10000000000000000000028 /* PrivacyInfo.xcprivacy */,
+				A40000000000000000000001 /* CrashMonitoring.swift */,
 			);
 			path = Mockexa;
 			sourceTree = "<group>";
@@ -167,6 +172,9 @@
 			dependencies = (
 			);
 			name = Mockexa;
+			packageProductDependencies = (
+				P40000000000000000000002 /* SentrySPM */,
+			);
 			productName = Mockexa;
 			productReference = A10000000000000000000008 /* Mockexa.app */;
 			productType = "com.apple.product-type.application";
@@ -217,6 +225,9 @@
 				Base,
 			);
 			mainGroup = C10000000000000000000001;
+			packageReferences = (
+				P40000000000000000000001 /* XCRemoteSwiftPackageReference "sentry-cocoa" */,
+			);
 			productRefGroup = C10000000000000000000003 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -273,6 +284,7 @@
 				B10000000000000000000022 /* ResumeService.swift in Sources */,
 				B10000000000000000000023 /* DOCXExportService.swift in Sources */,
 				B10000000000000000000024 /* CompanyQuestionBank.swift in Sources */,
+				B40000000000000000000001 /* CrashMonitoring.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -328,6 +340,8 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.mockexa.prototype;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SENTRY_DSN = "";
+				SENTRY_ENVIRONMENT = development;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
@@ -346,6 +360,8 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.mockexa.prototype;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SENTRY_DSN = "";
+				SENTRY_ENVIRONMENT = production;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -415,6 +431,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		P40000000000000000000001 /* XCRemoteSwiftPackageReference "sentry-cocoa" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/getsentry/sentry-cocoa.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.36.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		P40000000000000000000002 /* SentrySPM */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = P40000000000000000000001 /* XCRemoteSwiftPackageReference "sentry-cocoa" */;
+			productName = SentrySPM;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = E10000000000000000000002 /* Project object */;
 }

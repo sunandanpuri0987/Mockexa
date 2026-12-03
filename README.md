@@ -354,6 +354,10 @@ MAX_REQUEST_BODY_BYTES=1000000
 # Optional neural text-to-speech
 ELEVENLABS_API_KEY=YOUR_ELEVENLABS_API_KEY
 OPENAI_API_KEY=YOUR_OPENAI_API_KEY
+
+# Optional privacy-first crash monitoring
+SENTRY_DSN=YOUR_BACKEND_SENTRY_DSN
+SENTRY_TRACES_SAMPLE_RATE=0.05
 ```
 
 Gemini, ElevenLabs, and OpenAI are optional for local development: the backend uses deterministic interview evaluation and the TTS route can fall through to EdgeTTS when paid-provider credentials are unavailable. `USE_SUPABASE_PERSISTENCE=False` keeps session data in memory; set it to `True` only after configuring Supabase.
@@ -361,6 +365,16 @@ Gemini, ElevenLabs, and OpenAI are optional for local development: the backend u
 When `MOCKEXA_ENV=production`, the backend fails closed if CORS is wildcarded, Supabase persistence is disabled, authentication storage is missing, or rate limiting is disabled. The built-in limiter protects a single process; a multi-replica deployment should enforce a shared Redis/API-gateway limit as well.
 
 The iOS backend URL resolves in this order: a saved in-app override, the `MOCKEXA_BACKEND_BASE_URL` process environment variable, `Info.plist`, then the production HTTPS default `https://mockexa-api.onrender.com`. Simulator and physical-device builds therefore work without a Mac-hosted backend. Developers can still set an override for local testing.
+
+### Optional Crash Monitoring
+
+Mockexa includes Sentry crash monitoring for both the FastAPI backend and iOS app. It remains completely disabled when no DSN is configured, so a fresh clone runs without a Sentry account.
+
+- **Backend/Render:** create a Python Sentry project and add its DSN to Render as the secret environment variable `SENTRY_DSN`. `SENTRY_RELEASE` is optional because Render's `RENDER_GIT_COMMIT` is used automatically. Keep `SENTRY_TRACES_SAMPLE_RATE=0.05` for low-volume performance sampling.
+- **iOS:** create an Apple/iOS Sentry project, open the Mockexa target's build settings in Xcode, and set the user-defined `SENTRY_DSN` value. Debug events use the `development` environment and Release events use `production`.
+- **Privacy:** default PII collection, request bodies, authentication/cookie headers, screenshots, view hierarchy, and memory introspection are disabled. Interview answers and identity data are scrubbed before backend events are sent.
+
+Sentry offers a free developer plan, so this integration does not require a paid service for initial use. Never commit either DSN into source; configure them only in Render and local Xcode build settings.
 
 > **Pending release check (27 November 2026)**: Repeat the complete authenticated flow on a physical iPhone over mobile data or a different Wi-Fi network. The simulator build and automated backend tests are verified; this physical-device production check was intentionally deferred.
 
@@ -399,7 +413,7 @@ GitHub Actions runs both backend and iOS UI suites automatically for every push 
 - Session persistence/history and multi-provider TTS caching/error handling.
 - Supabase Auth JWT verification parsing.
 
-The current verified result is **177 passed**. The iOS target can be checked independently with the simulator `xcodebuild` command above.
+The current verified result is **189 passed**. The iOS target and UI smoke flow can be checked independently with the simulator `xcodebuild` commands above.
 
 ---
 

@@ -64,5 +64,9 @@
 	</dict>
 	<key>MOCKEXA_BACKEND_BASE_URL</key>
 	<string>$(MOCKEXA_BACKEND_BASE_URL)</string>
+	<key>SENTRY_DSN</key>
+	<string>$(SENTRY_DSN)</string>
+	<key>SENTRY_ENVIRONMENT</key>
+	<string>$(SENTRY_ENVIRONMENT)</string>
 </dict>
 </plist>

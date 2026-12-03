@@ -12,6 +12,7 @@ class HealthResponse(BaseModel):
     status: str
     environment: str
     gemini_configured: bool
+    error_monitoring_configured: bool
 
 
 @router.get("/health", response_model=HealthResponse)
@@ -20,4 +21,5 @@ def health(settings: Settings = Depends(get_settings)):
         status="ok",
         environment=settings.environment,
         gemini_configured=bool(settings.gemini_api_key),
+        error_monitoring_configured=bool(settings.sentry_dsn),
     )
