@@ -5,11 +5,26 @@ def test_aptitude_catalog_has_four_balanced_categories():
     assert set(CATEGORIES) == {
         "Data Interpretation", "Logical Reasoning", "Quantitative Aptitude", "Verbal Ability"
     }
-    assert len(QUESTIONS) == 40
+    assert len(QUESTIONS) == 80
     for category in CATEGORIES:
-        assert len([question for question in QUESTIONS if question.category == category]) == 10
+        assert len([question for question in QUESTIONS if question.category == category]) == 20
     assert all(len(question.options) == 4 for question in QUESTIONS)
     assert all(0 <= question.correct_index <= 3 for question in QUESTIONS)
+
+
+def test_aptitude_catalog_content_is_unique_and_reviewable():
+    ids = [question.id for question in QUESTIONS]
+    prompts = [" ".join(question.prompt.casefold().split()) for question in QUESTIONS]
+
+    assert len(ids) == len(set(ids))
+    assert len(prompts) == len(set(prompts))
+    assert all(1 <= question.difficulty <= 3 for question in QUESTIONS)
+    assert all(len(set(question.options)) == 4 for question in QUESTIONS)
+    assert all(question.options[question.correct_index].strip() for question in QUESTIONS)
+    assert all(len(question.explanation.split()) >= 5 for question in QUESTIONS)
+    for category in CATEGORIES:
+        category_questions = [question for question in QUESTIONS if question.category == category]
+        assert {question.difficulty for question in category_questions} == {1, 2, 3}
 
 
 def test_categories_require_auth_and_return_catalog(client, auth_headers):

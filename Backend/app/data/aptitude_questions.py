@@ -73,4 +73,56 @@ QUESTIONS = (
     AptitudeQuestion("di-share", "A company has 80 employees in Engineering, 40 in Sales, 30 in Operations and 50 in Support. What share work in Support?", "Data Interpretation", 2, ("20%", "25%", "30%", "40%"), 1, "Total employees = 200. Support share = 50/200 × 100 = 25%."),
 )
 
+# Additional independently-authored items broaden the pool while keeping every
+# answer deterministic and explainable without an external AI provider.
+QUESTIONS += (
+    # Quantitative Aptitude — extended set
+    AptitudeQuestion("quant-profit", "An item costs ₹800 and sells for ₹920. What is the profit percentage?", "Quantitative Aptitude", 2, ("10%", "12%", "15%", "20%"), 2, "Profit is ₹120. Profit percentage = 120/800 × 100 = 15%."),
+    AptitudeQuestion("quant-mixture", "A 25-litre mixture contains water and juice in the ratio 2:3. How many litres are water?", "Quantitative Aptitude", 2, ("5", "8", "10", "15"), 2, "Water is 2 of 5 equal parts: 25 × 2/5 = 10 litres."),
+    AptitudeQuestion("quant-travel-time", "At a constant speed of 40 km/h, how long does a 120 km journey take?", "Quantitative Aptitude", 1, ("2 hours", "3 hours", "4 hours", "4.5 hours"), 1, "Time = distance ÷ speed = 120 ÷ 40 = 3 hours."),
+    AptitudeQuestion("quant-pipes", "One pipe fills a tank in 6 hours and another in 8 hours. How long do they take together?", "Quantitative Aptitude", 3, ("2 hours", "3 hours", "24/7 hours", "7 hours"), 2, "Their combined hourly rate is 1/6 + 1/8 = 7/24, so time is 24/7 hours."),
+    AptitudeQuestion("quant-required-score", "The average of five scores must be 68. If the first four total 260, what must the fifth score be?", "Quantitative Aptitude", 2, ("72", "76", "80", "84"), 2, "The required total is 5 × 68 = 340, so the fifth score is 340 − 260 = 80."),
+    AptitudeQuestion("quant-ages", "Two ages are in the ratio 4:5 and their sum is 45. What is the younger age?", "Quantitative Aptitude", 2, ("18", "20", "24", "25"), 1, "Nine ratio parts equal 45, so each part is 5 and the younger age is 4 × 5 = 20."),
+    AptitudeQuestion("quant-arrangements", "In how many different orders can five distinct books be arranged on a shelf?", "Quantitative Aptitude", 2, ("25", "60", "120", "625"), 2, "Five distinct objects can be arranged in 5! = 120 orders."),
+    AptitudeQuestion("quant-two-heads", "Two fair coins are tossed. What is the probability of getting two heads?", "Quantitative Aptitude", 1, ("1/2", "1/4", "1/3", "3/4"), 1, "The four equally likely outcomes are HH, HT, TH and TT; only HH qualifies, so the probability is 1/4."),
+    AptitudeQuestion("quant-remainder", "What is the remainder when 2¹⁰ is divided by 7?", "Quantitative Aptitude", 3, ("1", "2", "3", "4"), 1, "Powers of 2 modulo 7 repeat 2, 4, 1. Since 10 leaves remainder 1 on division by 3, 2¹⁰ has remainder 2."),
+    AptitudeQuestion("quant-efficiency", "A finishes a job in 10 days. B is 50% more efficient than A. How many days would B take alone?", "Quantitative Aptitude", 3, ("5", "6", "6⅔", "7½"), 2, "B works at 1.5 times A's rate, so B's time is 10/1.5 = 6⅔ days."),
+
+    # Logical Reasoning — extended set
+    AptitudeQuestion("logic-geometric-series", "Find the next number: 3, 9, 27, 81, ?", "Logical Reasoning", 1, ("108", "162", "243", "324"), 2, "Each term is multiplied by 3, so 81 × 3 = 243."),
+    AptitudeQuestion("logic-letter-gaps", "Find the next letter: B, E, I, N, ?", "Logical Reasoning", 3, ("S", "T", "U", "V"), 1, "The forward jumps are 3, 4 and 5 letters; the next jump is 6, taking N to T."),
+    AptitudeQuestion("logic-analyst-syllogism", "All analysts are graduates. No graduate is a minor. Which conclusion must follow?", "Logical Reasoning", 2, ("Some analysts are minors", "No analyst is a minor", "All graduates are analysts", "Some minors are graduates"), 1, "Analysts are within the graduate set, which has no overlap with minors; therefore no analyst is a minor."),
+    AptitudeQuestion("logic-seating", "A sits immediately left of B, and C sits immediately right of B. Who sits in the middle?", "Logical Reasoning", 1, ("A", "B", "C", "Cannot be determined"), 1, "The only order is A–B–C, so B is in the middle."),
+    AptitudeQuestion("logic-clock", "What is the smaller angle between the clock hands at 3:30?", "Logical Reasoning", 3, ("60°", "75°", "90°", "105°"), 1, "At 3:30 the minute hand is at 180° and the hour hand at 105°, giving a 75° difference."),
+    AptitudeQuestion("logic-aunt", "P is Q's sister, and Q is R's father. How is P related to R?", "Logical Reasoning", 1, ("Mother", "Sister", "Aunt", "Grandmother"), 2, "P is the sister of R's father, so P is R's aunt."),
+    AptitudeQuestion("logic-reverse-code", "In a code, every word is written in reverse. How is TRAIN coded?", "Logical Reasoning", 1, ("NIART", "NIRAT", "TRIAN", "RAINT"), 0, "Reversing the letter order in TRAIN gives NIART."),
+    AptitudeQuestion("logic-painted-cube", "A cube is painted on all faces and cut into 27 equal smaller cubes. How many small cubes have exactly three painted faces?", "Logical Reasoning", 3, ("4", "6", "8", "12"), 2, "Only the eight corner cubes have exactly three outer, painted faces."),
+    AptitudeQuestion("logic-calendar", "If today is Friday, what day will it be after 100 days?", "Logical Reasoning", 2, ("Saturday", "Sunday", "Monday", "Tuesday"), 1, "100 leaves remainder 2 when divided by 7; two days after Friday is Sunday."),
+    AptitudeQuestion("logic-race-order", "K finishes before L but after M. N finishes after L. Who finishes first?", "Logical Reasoning", 1, ("K", "L", "M", "N"), 2, "The order is M, K, L, N, so M finishes first."),
+
+    # Verbal Ability — extended set
+    AptitudeQuestion("verbal-synonym-pragmatic", "Choose the closest synonym of ‘pragmatic’.", "Verbal Ability", 2, ("Idealistic", "Practical", "Careless", "Secretive"), 1, "Pragmatic means dealing with problems in a practical, realistic way."),
+    AptitudeQuestion("verbal-antonym-expand", "Choose the antonym of ‘expand’.", "Verbal Ability", 1, ("Increase", "Explain", "Contract", "Extend"), 2, "To contract is to become smaller, the opposite of expand."),
+    AptitudeQuestion("verbal-subject-verb", "Which sentence has correct subject–verb agreement?", "Verbal Ability", 2, ("The list of items are on the desk.", "The list of items is on the desk.", "The list of item are on the desk.", "The lists of items is on the desk."), 1, "The subject is the singular noun ‘list’, so it takes ‘is’."),
+    AptitudeQuestion("verbal-analogy-surgeon", "Surgeon is to scalpel as carpenter is to ____.", "Verbal Ability", 1, ("Wood", "Hammer", "House", "Measure"), 1, "A scalpel is a surgeon's tool; a hammer is a carpenter's tool."),
+    AptitudeQuestion("verbal-conjunction", "The deployment was delayed ____ a critical test had failed.", "Verbal Ability", 1, ("because", "although", "unless", "despite"), 0, "‘Because’ correctly introduces the reason for the delay."),
+    AptitudeQuestion("verbal-parallel", "Choose the sentence with correct parallel structure.", "Verbal Ability", 3, ("She likes coding, to read, and hiking.", "She likes to code, reading, and to hike.", "She likes coding, reading, and hiking.", "She likes code, to read, and hikes."), 2, "All three activities use the same gerund form: coding, reading and hiking."),
+    AptitudeQuestion("verbal-one-word", "A person who can use both hands equally well is called ____.", "Verbal Ability", 2, ("Ambiguous", "Ambivalent", "Ambidextrous", "Anonymous"), 2, "Ambidextrous means able to use the right and left hands equally well."),
+    AptitudeQuestion("verbal-idiom-ball", "What does ‘the ball is in your court’ mean?", "Verbal Ability", 1, ("You have lost", "It is your turn to act", "The task is impossible", "The decision is final"), 1, "The idiom means the responsibility for the next action or decision is yours."),
+    AptitudeQuestion("verbal-redundancy", "Choose the most concise sentence.", "Verbal Ability", 2, ("We collaborated together on the project.", "We collaborated on the project.", "We jointly collaborated together on the project.", "Together we collaborated jointly on the project."), 1, "‘Collaborated’ already implies working together, so the extra words are redundant."),
+    AptitudeQuestion("verbal-inference", "Statement: Every shortlisted applicant completed the coding test. Mira was shortlisted. What follows?", "Verbal Ability", 2, ("Mira passed the coding test.", "Mira completed the coding test.", "Mira received an offer.", "Mira scored the highest."), 1, "The statement guarantees completion, but it says nothing about score, passing or an offer."),
+
+    # Data Interpretation — extended set
+    AptitudeQuestion("di-revenue-growth", "Revenue rose from ₹40 lakh in 2024 to ₹50 lakh in 2025. What was the percentage growth?", "Data Interpretation", 2, ("10%", "20%", "25%", "40%"), 2, "The increase is ₹10 lakh; 10/40 × 100 = 25%."),
+    AptitudeQuestion("di-market-share", "A market has sales of 2,000 units. Company A sold 600 units. What is A's market share?", "Data Interpretation", 1, ("20%", "25%", "30%", "40%"), 2, "Market share = 600/2000 × 100 = 30%."),
+    AptitudeQuestion("di-weighted-average", "A class has 20 students averaging 70 and 30 students averaging 80. What is the combined average?", "Data Interpretation", 3, ("74", "75", "76", "77"), 2, "Combined average = (20×70 + 30×80)/50 = 3800/50 = 76."),
+    AptitudeQuestion("di-target-gap", "A team completed 420 of its 500-task target. How many more tasks are needed to reach the target?", "Data Interpretation", 1, ("60", "70", "80", "90"), 2, "The remaining gap is 500 − 420 = 80 tasks."),
+    AptitudeQuestion("di-conversion", "A website had 4,000 visitors and 160 purchases. What was the purchase conversion rate?", "Data Interpretation", 2, ("2%", "4%", "6%", "8%"), 1, "Conversion rate = 160/4000 × 100 = 4%."),
+    AptitudeQuestion("di-budget-angle", "Training receives 20% of a department budget. What angle represents it in a pie chart?", "Data Interpretation", 2, ("36°", "54°", "72°", "90°"), 2, "Twenty percent of 360° is 0.20 × 360° = 72°."),
+    AptitudeQuestion("di-range", "Daily support tickets were 18, 25, 21, 30 and 16. What is the range?", "Data Interpretation", 1, ("9", "12", "14", "16"), 2, "Range = maximum − minimum = 30 − 16 = 14."),
+    AptitudeQuestion("di-productivity", "Output increased from 120 to 150 units while hours stayed constant. By what percentage did productivity increase?", "Data Interpretation", 2, ("20%", "25%", "30%", "35%"), 1, "The increase is 30 units; 30/120 × 100 = 25%."),
+    AptitudeQuestion("di-department-ratio", "A company has 45 engineers, 30 designers and 15 managers. What is the ratio of engineers to all employees?", "Data Interpretation", 2, ("1:2", "2:3", "3:5", "5:9"), 0, "There are 90 employees in total, so 45:90 simplifies to 1:2."),
+    AptitudeQuestion("di-compound-chart", "Monthly users were 1,000 in January, 1,100 in February and 1,210 in March. What was the percentage growth from February to March?", "Data Interpretation", 3, ("9%", "10%", "11%", "21%"), 1, "The increase is 110; 110/1100 × 100 = 10%."),
+)
+
 CATEGORIES = tuple(sorted({question.category for question in QUESTIONS}))

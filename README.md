@@ -413,7 +413,9 @@ GitHub Actions runs both backend and iOS UI suites automatically for every push 
 - Session persistence/history and multi-provider TTS caching/error handling.
 - Supabase Auth JWT verification parsing.
 
-The current verified result is **189 passed**. The iOS target and UI smoke flow can be checked independently with the simulator `xcodebuild` commands above.
+The curated offline question bank contains **178 reviewed questions**: 80 aptitude, 48 source-backed company, 40 technical, and 10 HR questions. Automated quality gates check unique IDs and prompts, balanced aptitude categories, difficulty coverage, technical-domain coverage, complete answer material, and company-source provenance.
+
+The current verified result is **194 passed**. The iOS target and UI smoke flow can be checked independently with the simulator `xcodebuild` commands above.
 
 ---
 

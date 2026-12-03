@@ -39,6 +39,11 @@ python -m pytest tests/ -v
 
 The test suite covers GD generation, Technical evaluation, HR scoring, Auth middleware, Model router fallback, and Session persistence.
 
+The deterministic offline catalog currently contains 178 reviewed questions:
+80 aptitude, 48 source-backed company, 40 technical, and 10 HR. Cross-bank
+tests enforce unique IDs/prompts, balanced aptitude categories and difficulty,
+technical-domain coverage, answer material, and company-source provenance.
+
 ## Cloud deployment
 
 The repository root contains `render.yaml` for a Render Blueprint deployment.
